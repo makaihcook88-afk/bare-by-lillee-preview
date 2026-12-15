@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><meta property="og:title" content="Bare Aesthetics by Lillee · Design preview"><meta property="og:description" content="A preview of the new studio website for Lillee in Bend, Oregon."><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bare Aesthetics by Lillee | Bend, Oregon</title><meta name="description" content="Explore lash extensions, brow services and manicures by Lillee in Bend, Oregon."><style>html,body{overflow-x:clip}body{margin:0}</style><style>/* Hallmark v2 | redesign | editorial | Specimen, adapted to the original pink mark | Split Studio | signature: a print of Lillee's floral manicure on the cover */
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><meta property="og:title" content="Bare Aesthetics by Lillee · Design preview"><meta property="og:description" content="A preview of the new studio website for Lillee in Bend, Oregon."><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bare Aesthetics by Lillee | Bend, Oregon</title><meta name="description" content="Explore lash extensions, brow services and manicures by Lillee in Bend, Oregon."><style>html,body{overflow-x:clip}body{margin:0}</style><style>/* Hallmark v2 | redesign | editorial | Specimen, adapted to the original pink mark | Split Studio | signature: a split cover with a single lash portrait */
 /* Critique: let the cover and price list do the work. Keep the menu flat and reveal the work through interaction. */
 @import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Figtree:wght@400;500;600&display=swap');
 [data-theme="lillee"]{
@@ -39,20 +39,12 @@
 #luxe a.primary:active{transform:none}
 #luxe .campaign{position:relative}
 #luxe .scene{position:absolute;inset:0;background:var(--cover) 95% center/cover no-repeat}
-#luxe .print{position:absolute;bottom:6%;left:-16%;display:block;width:31%;aspect-ratio: .88;padding:clamp(8px,.8vw,12px);background:var(--white);box-shadow:0 12px 26px var(--shade);transform:rotate(-8deg);transition:transform .45s ease}
-#luxe .print:before{content:"";display:block;width:100%;height:100%;background:var(--g02) center/cover no-repeat}
-@media(hover:hover){#luxe .print:hover{transform:rotate(-4deg) translateY(-5px)}}
-@media(prefers-reduced-motion:no-preference){
- #luxe .print{animation:lx-print .84s cubic-bezier(.2,.82,.22,1) backwards}
- @keyframes lx-print{from{transform:translate(12%,8%) rotate(-2deg);opacity:.45}}
-}
 @media(max-width:1000px){
  #luxe{--pad:5vw}
  #luxe .actions{gap:20px}
  #luxe a.primary{padding:16px 24px}
  #luxe .cover{min-height:470px}
  #luxe .intro{padding-block:60px}
- #luxe .print{width:34%;left:-8%}
 }
 @media(max-width:760px){
  #luxe{--pad:6vw;--space:64px;font-size:16px}
@@ -67,7 +59,6 @@
  #luxe .cover{grid-template-columns:minmax(0,1fr)}
  #luxe .campaign{grid-row:1;height:clamp(222px,73vw,370px)}
  #luxe .scene{background-position:94% 44%}
- #luxe .print{bottom:-7%;left:auto;right:6vw;width:clamp(86px,25vw,144px);transform:rotate(8deg);padding:4px}
  #luxe .intro{padding:clamp(40px,9vw,56px) var(--pad) 48px}
  #luxe h1{font-size:clamp(42px,12.9vw,70px)}
  #luxe .intro p{margin:20px 0 24px;font-size:17px}
@@ -231,7 +222,7 @@
 <h1>Lashes, brows<br>&amp; nails.</h1>
 <p>One-on-one appointments with Lillee in Bend, Oregon.</p>
 <div class="actions"><a class="primary" href="#book">Book a visit</a><a class="under" href="#services">View services</a></div></div>
-<div class="campaign"><div class="scene"></div><a class="print" href="#work" aria-label="Explore Lillee’s work, including this pink floral manicure"></a></div>
+<div class="campaign"><div class="scene"></div></div>
 </section>
 <section id="services"><div class="servicehead"><h2>Services</h2><div class="tabs" role="radiogroup" aria-label="Service category"><label><input type="radio" name="lx-service" value="Lashes" checked><span>Lashes<small>From $55</small></span></label><label><input type="radio" name="lx-service" value="Brows"><span>Brows<small>From $20</small></span></label><label><input type="radio" name="lx-service" value="Nails"><span>Nails<small>From $45</small></span></label></div></div><div class="cards"><article aria-label="Lashes"><div class="panel g05" role="img" aria-label="Lashes by Lillee" style="--photo:var(--g05)"></div><div class="prices"><p>From a subtle curl to a full set, tailored to the shape of your eyes.</p><a class="choice" href="#book" data-service="Full Set Lash Extension"><span>Full Set Lash Extension<small>3 hr</small></span><span>$105 to $125</span></a><a class="choice" href="#book" data-service="Lash Extensions Fill"><span>Lash Extensions Fill<small>2 hr</small></span><span>$70</span></a><a class="choice" href="#book" data-service="Lash Lift &amp; Tint"><span>Lash Lift &amp; Tint<small>45 min</small></span><span>$75</span></a><a class="choice" href="#book" data-service="Lash Lift"><span>Lash Lift<small>45 min</small></span><span>$55</span></a></div></article><article aria-label="Brows"><div class="panel g07" role="img" aria-label="Brows by Lillee" style="--photo:var(--g07)"></div><div class="prices"><p>A clean arch, a little definition or a soft, brushed-up finish.</p><a class="choice" href="#book" data-service="Brow Wax"><span>Brow Wax<small>20 min</small></span><span>$20</span></a><a class="choice" href="#book" data-service="Brow Tint"><span>Brow Tint<small>25 min</small></span><span>$25</span></a><a class="choice" href="#book" data-service="Brow Wax &amp; Tint"><span>Brow Wax &amp; Tint<small>35 min</small></span><span>$45</span></a><a class="choice" href="#book" data-service="Brow Lamination"><span>Brow Lamination<small>45 min</small></span><span>$65</span></a></div></article><article aria-label="Nails"><div class="panel g08" role="img" aria-label="Nails by Lillee" style="--photo:var(--g08)"></div><div class="prices"><p>A sheer wash of color, delicate flowers or a fresh set of extensions.</p><a class="choice" href="#book" data-service="Regular Polish Manicure"><span>Regular Polish Manicure<small>45 min</small></span><span>$45</span></a><a class="choice" href="#book" data-service="Luminary Manicure"><span>Luminary Manicure<small>75 min</small></span><span>$65</span></a><a class="choice" href="#book" data-service="Gel X Nail Extensions"><span>Gel X Nail Extensions<small>2 hr</small></span><span>$85</span></a><a class="choice" href="#book" data-service="Gel X Nail Fill"><span>Gel X Nail Fill<small>100 min</small></span><span>$65</span></a></div></article></div>
 <p class="note">Unsure where to start? <a class="under" href="#book" data-service="Consultation">Book a free consultation</a></p></section>
