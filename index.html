@@ -48,7 +48,7 @@
 #luxe .edge{margin:0 var(--pad);padding:18px 0 24px;font-size:10px}
 #luxe .edge a{display:flex;align-items:center;gap:12px;min-height:44px}
 #luxe .edge a svg{transform:rotate(90deg);color:#edc798}
-#luxe .ticker{background:var(--blush);overflow:hidden}
+#luxe .ticker{background:var(--blush);overflow:hidden;contain:layout paint}
 #luxe .rail,#luxe .rail>div{display:flex;align-items:center;width:max-content}
 #luxe .rail{animation:lx-rail 43s linear infinite;will-change:transform}
 #luxe .rail>div{min-width:100vw;justify-content:space-around}
@@ -147,9 +147,10 @@
 #luxe .intro p{animation-delay:.23s}
 #luxe .actions{animation-delay:.36s}
 #luxe .entered,#luxe details[open] p{animation:lx-up .48s ease-out var(--wait,0s) backwards}
-#luxe .idle .scene,#luxe .idle .phrases i,#luxe .idle .rail{animation-play-state:paused!important}
+#luxe .idle .scene,#luxe .idle .phrases i,#luxe .idle .rail,#luxe .idle .rail>div{animation-play-state:paused!important}
 @keyframes lx-up{from{opacity:0;transform:translate3d(0,12px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
 @keyframes lx-zoom{to{transform:scale(1.07)}}
+@keyframes lx-mobile-rail{from{transform:translate3d(0,0,0)}to{transform:translate3d(-100%,0,0)}}
 @keyframes lx-rail{to{transform:translate3d(-50%,0,0)}}
 @keyframes lx-words{0%{opacity:0;transform:translate3d(0,.09em,0)}3%,25%{opacity:1;transform:translate3d(0,0,0)}28%,100%{opacity:0;transform:translate3d(0,-.09em,0)}}
 @media(max-width:990px){
@@ -164,6 +165,20 @@
  #luxe .pair{gap:6%}
  #luxe .cards{gap:16px}
  #luxe article summary{gap:6px}
+}
+@media(max-width:1000px){
+ /* Each mobile group totals 1000px including the six stars. Keep the text
+    centered in fixed slots while fonts load, at 20 CSS pixels per second. */
+ #luxe .ticker{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+ #luxe .ticker .rail{animation:none;will-change:auto}
+ #luxe .rail>div{width:1000px;height:64px;flex:none;justify-content:flex-start;animation:lx-mobile-rail 50s linear infinite;will-change:transform}
+ #luxe .rail span{flex:none;display:block;text-align:center;font-size:25px;padding:0}
+ #luxe .rail span:nth-of-type(1){width:180px}
+ #luxe .rail span:nth-of-type(2){width:154px}
+ #luxe .rail span:nth-of-type(3){width:108px}
+ #luxe .rail span:nth-of-type(4){width:116px}
+ #luxe .rail span:nth-of-type(5){width:190px}
+ #luxe .rail span:nth-of-type(6){width:156px}
 }
 @media(max-width:760px){
  #luxe{--pad:6vw}
@@ -181,7 +196,6 @@
  #luxe .actions .pill{min-height:50px;padding:13px 20px;gap:15px}
  #luxe .under{font-size:13px}
  #luxe .edge{padding:12px 0 16px}
- #luxe .rail span{padding:17px 20px}
  #luxe .pair,#luxe .cards{grid-template-columns:minmax(0,1fr);gap:38px}
  #luxe .cards,#luxe .mosaic{margin-top:32px}
  #luxe article summary{font-size:36px}
@@ -417,13 +431,17 @@
    const observer=new IntersectionObserver(entries=>{
      for(const e of entries){
        if(e.target===reviews){visible=e.isIntersecting;rotate()}
-       else if(e.target.matches('.ticker,.cover')){
-         if(e.target===cover){coverVisible=e.isIntersecting;schedule()}
+       else if(e.target===cover){
+         coverVisible=e.isIntersecting;schedule();
          e.target.classList.toggle('idle',!e.isIntersecting);
        }
      }
    });
-   [cover,$('.ticker'),reviews].forEach(el=>observer.observe(el));
+   [cover,reviews].forEach(el=>observer.observe(el));
+   const strip=$('.ticker');
+   new IntersectionObserver(([entry])=>{
+     strip.classList.toggle('idle',!entry.isIntersecting);
+   },{rootMargin:'300px 0px'}).observe(strip);
    const reveal=new IntersectionObserver(entries=>{
      for(const e of entries)if(e.isIntersecting){
        e.target.classList.add('entered');reveal.unobserve(e.target);
